@@ -261,13 +261,18 @@ function applyServer(s){
   cacheLocal(); render();
   if($("shopDlg").open) drawShop();
 }
-async function write(path, body){
-  if(!syncOn()) return;
-  if(!ensureCode()){ dirty=true; return; }
+// Saves are sent one after the other, so two quick changes (like swapping two days) never overwrite each other
+let chain = Promise.resolve();
+function write(path, body){
+  if(!syncOn()) return Promise.resolve();
+  if(!ensureCode()){ dirty=true; return Promise.resolve(); }
   busy++; writeSeq++;
-  const r = await api(path, body);
-  busy--;
-  if(r){ if(!busy) applyServer(r); } else { dirty=true; toast("Saved on this phone only - not on the server yet"); }
+  chain = chain.then(async ()=>{
+    let r = null;
+    try{ r = await api(path, body); } finally { busy--; }
+    if(r){ if(!busy) applyServer(r); } else { dirty=true; toast("Saved on this phone only - not on the server yet"); }
+  }).catch(()=>{ dirty=true; });
+  return chain;
 }
 async function pull(){
   if(!syncOn() || !code || busy) return;
