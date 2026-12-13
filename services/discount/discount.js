@@ -31,9 +31,10 @@
     status: { valid: '✔ Valid · صالحة', expired: '✖ Expired · منتهية الصلاحية', used: '⚠ Already used · مستخدمة مسبقاً' },
     DEFAULT_ADDRESS: 'دمشق جرمانا - كورنيش الجناين - مقابل صالة فينوس',
     DEFAULT_LINE: 'قسيمة مقدمة إلى',
+    WEBSITE: 'starccafe.com',
     drawCard: function (cv, c, o) {
       o = o || {};
-      var W = 1080, H = 1580; cv.width = W; cv.height = H;
+      var W = 1080, H = 1640; cv.width = W; cv.height = H;
       var x = cv.getContext('2d'), F = '"Tajawal","Segoe UI",Tahoma,Arial,sans-serif', B = '#be8c32', K = '#3b2a1c';
       var dir = function (t) { return /[\u0600-\u06FF]/.test(t) ? 'rtl' : 'ltr'; };
       function fit(text, size, weight, maxW) { var s = size; do { x.font = weight + ' ' + s + 'px ' + F; s -= 2; } while (s > 18 && x.measureText(text).width > maxW); }
@@ -60,6 +61,16 @@
         x.fillStyle = K; x.direction = 'ltr'; x.font = '600 34px ' + F; x.fillText('Valid until · صالحة حتى ' + c.validUntil, W / 2, y); y += 52;
         x.fillStyle = B; x.font = 'bold 40px monospace'; x.fillText(c.code, W / 2, y);
         if (o.address) { x.fillStyle = '#7a6650'; x.direction = dir(o.address); fit(o.address, 32, '600', 900); x.fillText(o.address, W / 2, 1492); }
+        // website line with a globe symbol, last line under the address
+        var site = D.WEBSITE, ic = 34, gap = 12, cy = 1546, r = ic / 2;
+        x.direction = 'ltr'; x.textAlign = 'left'; x.font = '600 32px ' + F;
+        var sx = (W - (ic + gap + x.measureText(site).width)) / 2, gx = sx + r;
+        x.strokeStyle = '#7a6650'; x.fillStyle = '#7a6650'; x.lineWidth = 2.5;
+        x.beginPath(); x.arc(gx, cy, r, 0, Math.PI * 2); x.stroke();
+        x.beginPath(); x.ellipse(gx, cy, r * 0.45, r, 0, 0, Math.PI * 2); x.stroke();
+        x.beginPath(); x.moveTo(gx - r, cy); x.lineTo(gx + r, cy); x.moveTo(gx, cy - r); x.lineTo(gx, cy + r); x.stroke();
+        x.fillText(site, sx + ic + gap, cy + 11);
+        x.textAlign = 'center';
       };
       img.src = q.createDataURL(8, 0);
       function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
