@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="StarC Cafe in Damascus: real coffee from East and West, with beans ground for each cup. ستار سي كافيه في دمشق: قهوة حقيقية من الشرق والغرب.">
     <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://starccafe.com/">
     <meta name="author" content="StarC Cafe">
     <meta name="geo.region" content="SY">
     <meta name="geo.placename" content="Damascus">
@@ -13,11 +14,17 @@
     <!-- Open Graph / Twitter (link previews on WhatsApp, Facebook, X) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="StarC Cafe">
+    <meta property="og:url" content="https://starccafe.com/">
     <meta property="og:title" content="StarC Cafe Damascus | ستار سي كافيه دمشق">
     <meta property="og:description" content="Real coffee from East and West in Damascus, with beans ground for each cup. A journey through coffee.">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ar_AR">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://starccafe.com/images/cafe/starc-cafe-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Eastern floor of StarC Cafe in Damascus, with traditional Damascene inlaid-wood seating">
+    <meta name="twitter:image" content="https://starccafe.com/images/cafe/starc-cafe-preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="StarC Cafe Damascus | ستار سي كافيه دمشق">
     <meta name="twitter:description" content="Real coffee from East and West in Damascus, with beans ground for each cup.">
     <title>StarC Cafe Damascus | ستار سي كافيه دمشق</title>
@@ -580,19 +587,8 @@
             .social-btn { transition: none; }
             .social-btn:hover { transform: none; }
         }
-
-        /* About Us modal */
-        .about-modal { max-width: 560px; max-height: 88vh; overflow-y: auto; }
-        .about-tabs { display: flex; gap: 8px; margin: 14px 0 16px; flex-wrap: wrap; }
-        .about-tab { flex: 1; padding: 8px 10px; background: transparent; color: var(--gold-primary); border: 1px solid var(--gold-primary); border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
-        .about-tab.active { background: var(--gold-primary); color: #fff; }
-        .about-panel h4 { color: var(--gold-primary); font-family: var(--font-heading); font-size: 1.1rem; margin: 0 0 10px; }
-        .about-panel p { margin: 0 0 10px; line-height: 1.7; font-size: 0.95rem; }
-        .about-panel strong { color: var(--gold-primary); }
-        .about-ar { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-gold); font-family: var(--font-arabic); }
-        .about-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
-        .about-actions .directions-btn { text-align: center; }
         h1.logo-title { font-weight: inherit; }
+        a.action-btn { text-decoration: none; }
     </style>
 
     <!-- Business data for search engines -->
@@ -602,7 +598,9 @@
   "@graph": [
     {
       "@type": "CafeOrCoffeeShop",
-      "@id": "#starc-cafe",
+      "@id": "https://starccafe.com/#starc-cafe",
+      "url": "https://starccafe.com/",
+      "image": "https://starccafe.com/images/cafe/starc-cafe-preview.jpg",
       "name": "StarC Cafe",
       "alternateName": "ستار سي كافيه",
       "slogan": "A journey through coffee from the cradle of civilization to the world.",
@@ -621,6 +619,7 @@
       "hasMap": "https://maps.app.goo.gl/b6HoR1fy5aiLu9JN8",
       "telephone": "+963984609240",
       "servesCuisine": "Coffee",
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "12:30", "closes": "00:30"}],
       "knowsLanguage": [
         "en",
         "ar"
@@ -734,6 +733,8 @@
     },
     {
       "@type": "WebSite",
+      "@id": "https://starccafe.com/#website",
+      "url": "https://starccafe.com/",
       "name": "StarC Cafe",
       "alternateName": "ستار سي كافيه",
       "inLanguage": [
@@ -753,7 +754,7 @@
     <div class="controls-container">
 	<button class="action-btn" onclick="openManagement()" id="managementBtn">Management</button>
         <button class="action-btn" onclick="openBooking()" id="bookingBtn">Book a Table</button>
-        <button class="action-btn" onclick="openContact()" id="contactBtn">About Us</button>
+        <a class="action-btn" href="about/" id="contactBtn" onclick="return goAbout(this)">About Us</a>
         <button class="action-btn" onclick="toggleTheme()" id="themeBtn">
             <span>◐</span> <span id="themeBtnText">Light Theme</span>
         </button>
@@ -1083,72 +1084,6 @@
         </div>
     </div>
 
-    <!-- About Us Modal (About / Contact / Directions) -->
-    <div id="contactModal" class="modal">
-        <div class="modal-content about-modal">
-            <span class="close-btn" onclick="closeContact()">&times;</span>
-            <h3 style="color: var(--gold-primary); font-family: var(--font-heading);" data-en="About Us" data-ar="من نحن">About Us</h3>
-
-            <div class="about-tabs" role="tablist">
-                <button type="button" class="about-tab active" id="tabAbout" onclick="showAboutTab('about')" data-en="Our story" data-ar="قصتنا">Our story</button>
-                <button type="button" class="about-tab" id="tabContact" onclick="showAboutTab('contact')" data-en="Contact" data-ar="تواصل معنا">Contact</button>
-                <button type="button" class="about-tab" id="tabDir" onclick="showAboutTab('dir')" data-en="Directions" data-ar="الاتجاهات">Directions</button>
-            </div>
-
-            <!-- Our story (English and Arabic are always in the page text, for search engines) -->
-            <div id="aboutPanel" class="about-panel">
-                <div lang="en" dir="ltr">
-                    <h4>StarC Cafe, Damascus</h4>
-                    <p>What is real coffee? It's coffee made and drunk in the place it comes from. That idea is why StarC Cafe exists in Damascus: a place where you drink coffee and feel like you're in its homeland.</p>
-                    <p>Downstairs we take you West, with an American corner, an Italian corner and a European corner. Upstairs you return to the East, to a traditional Damascene atmosphere. Each section has its own d&eacute;cor, its own coffee and its own way of making it.</p>
-                    <p>Because the original taste doesn't come from the place alone, we keep four promises: special beans imported from each section's own region; beans ground for your cup alone, the moment you order; chemically balanced water that brings out the coffee's flavor; and real, pure coffee, with no ready-made mixes or powders, which is why many find it easy on the stomach.</p>
-                    <p>Many people who told us they don't like coffee found out here that they do. Come and try coffee the way it should be.</p>
-                </div>
-                <div lang="ar" dir="rtl" class="about-ar">
-                    <h4>ستار سي كافيه، دمشق</h4>
-                    <p>ما هي القهوة الحقيقية؟ هي القهوة كما تُحضَّر وتُشرب في مكانها الأصلي. من هذه الفكرة وُلد ستار سي كافيه في دمشق: مكان تشرب فيه القهوة وتشعر أنك في بلدها.</p>
-                    <p>في الطابق الأرضي نأخذك إلى الغرب: ركن أمريكي، وركن إيطالي، وركن أوروبي. وفي الطابق العلوي تعود إلى الشرق، إلى أجواء دمشقية تقليدية. كل ركن بديكوره وقهوته وطريقة تحضيره.</p>
-                    <p>ولأن الطعم الأصلي لا يأتي من المكان وحده، نلتزم بأربعة وعود: حبوب مميزة مستوردة من موطن كل ركن؛ حبوب تُطحن لفنجانك وحده لحظة طلبك له؛ ماء متوازن كيميائياً ليُظهر نكهة القهوة؛ قهوة حقيقية وصافية، لا خلطات جاهزة ولا مساحيق، ولهذا يجدها كثيرون خفيفة على المعدة.</p>
-                    <p>وكثير ممن قالوا إنهم لا يحبون القهوة اكتشفوا عندنا أنهم يحبونها. تعال وجرّب القهوة كما يجب أن تكون.</p>
-                </div>
-            </div>
-
-            <!-- Contact -->
-            <div id="contactPanel" class="about-panel" style="display:none;">
-                <div class="about-actions">
-                    <a class="directions-btn" href="https://wa.me/963984609240" target="_blank" rel="noopener" data-en="Message us on WhatsApp" data-ar="راسلنا على واتساب">Message us on WhatsApp</a>
-                    <a class="directions-btn" href="tel:+963984609240" data-en="Call us" data-ar="اتصل بنا">Call us</a>
-                </div>
-            <form id="contactForm" onsubmit="handleContact(event)">
-                <label for="cName" data-en="Name" data-ar="الاسم">Name</label>
-                <input type="text" id="cName" required placeholder="Your name" data-ph-en="Your name" data-ph-ar="اسمك">
-                
-                <label for="cEmail" data-en="Email (optional)" data-ar="البريد الإلكتروني (اختياري)">Email (optional)</label>
-                <input type="email" id="cEmail" placeholder="Your email, if you have one" data-ph-en="Your email, if you have one" data-ph-ar="بريدك الإلكتروني إن وجد">
-                
-                <label for="cMessage" data-en="Message" data-ar="الرسالة">Message</label>
-                <textarea id="cMessage" required placeholder="How can we help you?" data-ph-en="How can we help you?" data-ph-ar="كيف يمكننا مساعدتك؟"></textarea>
-                
-                <button type="submit" class="submit-btn" data-en="Send Message" data-ar="إرسال الرسالة">Send Message</button>
-            </form>
-            <div id="contactStatus" class="status-msg"></div>
-            </div>
-
-            <!-- Directions -->
-            <div id="dirPanel" class="about-panel" style="display:none;">
-                <h4>StarC Cafe &middot; ستار سي كافيه</h4>
-                <p lang="en" dir="ltr">Al-Kornish Al-Shamali, Jaramana, Damascus, Syria</p>
-                <p lang="ar" dir="rtl">الكورنيش الشمالي، جرمانا، دمشق، سوريا</p>
-                <p dir="ltr">Plus Code: <strong>F9Q3+52R</strong></p>
-                <div class="about-actions">
-                    <a class="directions-btn" href="https://www.google.com/maps/dir/?api=1&destination=33.4879332,36.3525111" target="_blank" rel="noopener" data-en="Get directions on Google Maps" data-ar="الاتجاهات على خرائط غوغل">Get directions on Google Maps</a>
-                    <a class="directions-btn" href="https://maps.app.goo.gl/b6HoR1fy5aiLu9JN8" target="_blank" rel="noopener" data-en="Open in Google Maps" data-ar="افتح في خرائط غوغل">Open in Google Maps</a>
-                    <a class="directions-btn" href="https://www.openstreetmap.org/?mlat=33.4878416&mlon=36.3525143#map=19/33.4878416/36.3525143" target="_blank" rel="noopener">OpenStreetMap</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Stamp Modal -->
     <div id="stampModal" class="modal">
         <div class="modal-content">
@@ -1368,16 +1303,13 @@ function mgmtLogout() { if (window.STARC) STARC.logout(); applyRole(null); }
         }
         function closeBooking() { document.getElementById('bookingModal').style.display = 'none'; document.getElementById('bookingStatus').textContent = ''; }
 
-        function openContact() { showAboutTab('about'); document.getElementById('contactModal').style.display = 'flex'; }
-        function showAboutTab(name) {
-            ['about', 'contact', 'dir'].forEach(function (n) {
-                var panel = document.getElementById(n + 'Panel');
-                var tab = document.getElementById(n === 'about' ? 'tabAbout' : n === 'contact' ? 'tabContact' : 'tabDir');
-                if (panel) panel.style.display = (n === name) ? 'block' : 'none';
-                if (tab) tab.classList.toggle('active', n === name);
-            });
+        function goAbout(a) {
+            var q = [];
+            if (document.documentElement.getAttribute('dir') === 'rtl') q.push('lang=ar');
+            if (document.documentElement.getAttribute('data-theme') !== 'dark-espresso') q.push('theme=light');
+            a.href = 'about/' + (q.length ? '?' + q.join('&') : '');
+            return true;
         }
-        function closeContact() { document.getElementById('contactModal').style.display = 'none'; document.getElementById('contactStatus').textContent = ''; }
 
         let stampOpId = '';
         function openStampModal() { stampOpId = ''; document.getElementById('stampModal').style.display = 'flex'; }
@@ -1415,23 +1347,6 @@ function mgmtLogout() { if (window.STARC) STARC.logout(); applyRole(null); }
                 : 'WhatsApp opened - press Send to confirm your booking';
             document.getElementById('bookingForm').reset();
             setTimeout(closeBooking, 4000);
-        }
-
-        function handleContact(e) {
-            e.preventDefault();
-            const status = document.getElementById('contactStatus');
-            const name = document.getElementById('cName').value.trim();
-            const email = document.getElementById('cEmail').value.trim();
-            const message = document.getElementById('cMessage').value.trim();
-            const text = 'New message - StarC Cafe website\nName: ' + name + (email ? '\nEmail: ' + email : '') + '\nMessage: ' + message;
-            // opened directly inside the submit click so phones do not block it (same WhatsApp number as bookings)
-            window.open('https://wa.me/' + BOOKING_WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-            status.style.color = 'var(--gold-primary)';
-            status.textContent = (document.documentElement.lang === 'ar')
-                ? 'تم فتح واتساب، اضغط إرسال لإيصال رسالتك'
-                : 'WhatsApp opened - press Send to deliver your message';
-            document.getElementById('contactForm').reset();
-            setTimeout(closeContact, 4000);
         }
 
         async function handleStamp(e) {
