@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark-espresso">
+<head>
+    <meta charset="UTF-8">
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ستار سي كافيه في دمشق: قهوة حقيقية من الشرق والغرب، تُطحن حبوبها لكل كوب.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://starccafe.com/ar/">
+    <link rel="alternate" hreflang="ar" href="https://starccafe.com/ar/">
+    <link rel="alternate" hreflang="en" href="https://starccafe.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://starccafe.com/ar/">
+    <meta name="author" content="StarC Cafe">
+    <meta name="geo.region" content="SY">
+    <meta name="geo.placename" content="Damascus">
+    <meta name="geo.position" content="33.4879332;36.3525111">
+    <meta name="ICBM" content="33.4879332, 36.3525111">
+    <!-- Open Graph / Twitter (link previews on WhatsApp, Facebook, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="StarC Cafe">
+    <meta property="og:url" content="https://starccafe.com/ar/">
+    <meta property="og:title" content="ستار سي كافيه دمشق | قهوة من الشرق والغرب">
+    <meta property="og:description" content="ستار سي كافيه في دمشق: قهوة حقيقية من الشرق والغرب، تُطحن حبوبها لكل كوب.">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image" content="https://starccafe.com/images/cafe/starc-cafe-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Eastern floor of StarC Cafe in Damascus, with traditional Damascene inlaid-wood seating">
+    <meta name="twitter:image" content="https://starccafe.com/images/cafe/starc-cafe-preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ستار سي كافيه دمشق | قهوة من الشرق والغرب">
+    <meta name="twitter:description" content="ستار سي كافيه في دمشق: قهوة حقيقية من الشرق والغرب، تُطحن حبوبها لكل كوب.">
+    <title>ستار سي كافيه دمشق | قهوة من الشرق والغرب</title>
+    <!-- Custom Favicon: Gold Star Logo -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cairo:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Light Palette (available via the theme button) */
+        :root {
+            --bg-dark: #fbf9f5;
+            --bg-card: #ffffff;
+            --gold-primary: #a37c27;
+            --gold-light: #523f14;
+            --text-light: #2b2621;
+            --text-muted: #6e655f;
+            --border-gold: rgba(163, 124, 39, 0.25);
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --font-heading: 'Playfair Display', serif;
+            --font-script: 'Alex Brush', cursive;
+            --font-body: 'Poppins', sans-serif;
+            --font-arabic: 'Cairo', sans-serif;
+        }
+
+        /* Dark Signature Warm Espresso Theme (DEFAULT) */
+        [data-theme="dark-espresso"] {
+            --bg-dark: #0a0604;
+            --bg-card: #18100c;
+            --gold-primary: #cba135;
+            --gold-light: #ebd68a;
+            --text-light: #fdfaf7;
+            --text-muted: #b8a295;
+            --border-gold: rgba(203, 161, 53, 0.4);
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+	
+	.management-menu {
+    			display: flex;
+    			flex-direction: column;
+   	 		gap: 12px;
+   	 		margin-top: 16px;
+}
+
+	/* Management login form + lock button */
+	#mgmtLogin {
+    			flex-direction: column;
+    			gap: 12px;
+    			margin-top: 16px;
+}
+
+	#mgmtLockBtn {
+    			width: 100%;
+    			margin-top: 14px;
+    			background: transparent;
+    			border: 1px solid var(--gold-primary);
+    			color: var(--gold-primary);
+}
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Controls Container */
+        .controls-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-primary);
+            border-radius: 20px;
+            padding: 6px 16px;
+            cursor: pointer;
+            color: var(--gold-primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .action-btn:hover {
+            background: var(--gold-primary);
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(163, 124, 39, 0.3);
+        }
+
+        /* Header & Hero */
+        header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: radial-gradient(circle at center, rgba(163, 124, 39, 0.08) 0%, var(--bg-dark) 100%);
+            border-bottom: 1px solid var(--border-gold);
+            transition: border-color 0.4s ease, background 0.4s ease;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo-star {
+            color: var(--gold-primary);
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: -15px;
+            transition: color 0.4s ease;
+        }
+
+        .logo-title {
+            font-family: var(--font-script);
+            font-size: 4.5rem;
+            color: var(--gold-primary);
+            line-height: 1;
+            transition: color 0.4s ease;
+        }
+
+        .logo-subtitle {
+            letter-spacing: 4px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        html[dir="rtl"] .logo-title { font-family: 'Cairo', 'Tajawal', sans-serif; font-weight: 700; font-size: 3.6rem; line-height: 1.2; }
+        html[dir="rtl"] .logo-subtitle { font-family: 'Cairo', 'Tajawal', sans-serif; letter-spacing: 0; text-transform: none; font-size: 1.5rem; }
+
+        .hero-tagline {
+            max-width: 700px;
+            margin: 30px auto 0;
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            font-style: italic;
+            transition: color 0.4s ease;
+        }
+
+        .hero-tagline-ar {
+            font-family: var(--font-arabic);
+            font-size: 1.2rem;
+            color: var(--gold-primary);
+            margin-top: 30px;
+            font-style: normal;
+        }
+
+        /* Social Media Buttons (header + footer) */
+        .header-socials,
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-socials {
+            margin-top: 22px;
+        }
+
+        .social-links {
+            margin-bottom: 22px;
+        }
+
+        .social-btn {
+            --brand: var(--gold-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--gold-primary);
+            background: var(--bg-card);
+            color: var(--gold-primary);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .social-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .social-btn:hover,
+        .social-btn:focus-visible {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+            outline: none;
+        }
+
+        .social-btn:focus-visible {
+            box-shadow: 0 0 0 3px var(--border-gold);
+        }
+
+        .social-btn.facebook  { --brand: #1877f2; }
+        .social-btn.instagram { --brand: #d6249f; }
+        .social-btn.tiktok    { --brand: #fe2c55; }
+        .social-btn.whatsapp  { --brand: #25d366; }
+
+        /* Dynamic Language Visibility Rules */
+        .item-title-ar, .item-desc-ar, .hero-tagline-ar {
+            display: none;
+        }
+
+        html[dir="rtl"] .item-title-en,
+        html[dir="rtl"] .item-desc-en,
+        html[dir="rtl"] .hero-tagline {
+            display: none;
+        }
+
+        html[dir="rtl"] .item-title-ar,
+        html[dir="rtl"] .item-desc-ar,
+        html[dir="rtl"] .hero-tagline-ar {
+            display: block;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Menu Section */
+        .section-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--gold-primary);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '★';
+            display: block;
+            font-size: 1rem;
+            margin-top: 5px;
+            color: var(--gold-light);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-left: 3px solid var(--gold-primary);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+        }
+
+        .menu-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+        }
+
+        .product-img-container {
+            width: 100%;
+            height: 220px;
+            background-color: rgba(0,0,0,0.05);
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover .product-img {
+            transform: scale(1.03);
+        }
+
+        .menu-card-body {
+            padding: 20px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .item-title-en {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .item-title-ar {
+            font-family: var(--font-arabic);
+            font-size: 1.25rem;
+            color: var(--gold-primary);
+            font-weight: 700;
+            width: 100%;
+            text-align: right;
+        }
+
+        .item-desc-en {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .item-desc-ar {
+            font-family: var(--font-arabic);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            direction: rtl;
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        /* Map Section */
+        .map-section {
+            margin-top: 60px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .map-header-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 20px;
+        }
+
+        .map-header-container .section-title {
+            margin-bottom: 10px;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 400px;
+            border-radius: 8px;
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .directions-btn {
+            display: inline-block;
+            background: var(--gold-primary);
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .directions-btn:hover {
+            background: var(--gold-light);
+            box-shadow: 0 0 12px rgba(163, 124, 39, 0.4);
+        }
+
+        /* Modal Overlay */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            padding: 24px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 380px;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            border: 1px solid var(--border-gold);
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 16px; 
+            top: 12px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gold-primary);
+        }
+
+        /* Forms */
+        #bookingForm, #contactForm, #stampForm {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        #bookingForm label, #contactForm label, #stampForm label, #mgmtLogin label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gold-primary);
+        }
+
+        #bookingForm input, 
+        #bookingForm select,
+        #contactForm input,
+        #contactForm textarea,
+        #stampForm input,
+        #mgmtLogin input {
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-gold);
+            background: var(--bg-dark);
+            color: var(--text-light);
+            font-family: inherit;
+        }
+
+        #contactForm textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        #stampForm input {
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .submit-btn {
+            padding: 10px;
+            background: var(--gold-primary);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 8px;
+            font-family: inherit;
+        }
+
+        .status-msg {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            text-align: center;
+            min-height: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-gold);
+            margin-top: 60px;
+            background: rgba(0,0,0,0.02);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            transition: border-color 0.4s ease;
+        }
+
+        /* Arabic copyright line: Tajawal */
+        html[dir="rtl"] .copyright {
+            font-family: 'Tajawal', var(--font-arabic);
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+
+        /* RTL Specifics */
+        html[dir="rtl"] body {
+            font-family: var(--font-arabic);
+        }
+
+        html[dir="rtl"] .controls-container {
+            right: auto;
+            left: 20px;
+        }
+
+        html[dir="rtl"] .close-btn {
+            right: auto;
+            left: 16px;
+        }
+
+        html[dir="rtl"] .menu-card {
+            border-left: 1px solid var(--border-gold);
+            border-right: 3px solid var(--gold-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo-title {
+                font-size: 3.5rem;
+            }
+            .controls-container {
+                top: 10px;
+                right: 10px;
+            }
+            .social-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .social-btn { transition: none; }
+            .social-btn:hover { transform: none; }
+        }
+        h1.logo-title { font-weight: inherit; }
+        a.action-btn { text-decoration: none; }
+    </style>
+
+    <!-- Business data for search engines -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CafeOrCoffeeShop",
+      "@id": "https://starccafe.com/#starc-cafe",
+      "url": "https://starccafe.com/",
+      "image": "https://starccafe.com/images/cafe/starc-cafe-preview.jpg",
+      "name": "StarC Cafe",
+      "alternateName": "ستار سي كافيه",
+      "slogan": "A journey through coffee from the cradle of civilization to the world.",
+      "description": "StarC Cafe in Damascus serves coffee the way it is made in its place of origin: a Western floor with American, Italian and European corners, and an Eastern floor with a traditional Damascene atmosphere. Beans are ground for each cup.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Al-Kornish Al-Shamali, Jaramana",
+        "addressLocality": "Damascus",
+        "addressCountry": "SY"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.4879332,
+        "longitude": 36.3525111
+      },
+      "hasMap": "https://maps.app.goo.gl/b6HoR1fy5aiLu9JN8",
+      "telephone": "+963984609240",
+      "servesCuisine": "Coffee",
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "12:30", "closes": "00:30"}],
+      "knowsLanguage": [
+        "en",
+        "ar"
+      ],
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61594368716399",
+        "https://www.instagram.com/starccafe.2026",
+        "https://www.tiktok.com/@starc.cafe",
+        "https://www.openstreetmap.org/?mlat=33.4878416&mlon=36.3525143#map=19/33.4878416/36.3525143"
+      ],
+      "hasMenu": {
+        "@type": "Menu",
+        "name": "Signature Menu",
+        "inLanguage": [
+          "en",
+          "ar"
+        ],
+        "hasMenuSection": [
+          {
+            "@type": "MenuSection",
+            "name": "Signature Menu",
+            "hasMenuItem": [
+              {
+                "@type": "MenuItem",
+                "name": "The Velvet Espresso",
+                "description": "A bold, intense shot of pure craftsmanship, boasting a rich, hazelnut crema that carries notes of deep dark chocolate. The ultimate awakening.",
+                "alternateName": "الإسبريسو المخملي"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Espresso Doppio",
+                "description": "Twice the passion, twice the strength. A concentrated double shot designed for those who appreciate the true, unadulterated depth of the bean.",
+                "alternateName": "إسبريسو دوبل (مزدوج)"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Caffè Crema",
+                "description": "A long-brewed, aromatic classic with a smooth, velvety golden top, delivering a balanced and full-bodied coffee experience.",
+                "alternateName": "كافيه كريما"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Signature Caffè Latte",
+                "description": "A gentle, harmonious blend of rich espresso and steamed milk, topped with a delicate layer of silky micro-foam. Smoothness in a cup.",
+                "alternateName": "كافيه لاتيه المتميز"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "The StarC Cappuccino",
+                "description": "The timeless Italian masterpiece. Equal parts bold espresso, warm milk, and a touch of delicate froth.",
+                "alternateName": "كابتشينو ستار سي"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Velvet Latte Macchiato",
+                "description": "Visually stunning layers of hot milk, intense espresso, and airy foam. A beautiful journey of flavors from the first sip to the last.",
+                "alternateName": "لاتيه ماكياتو المخملي"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Ristretto",
+                "description": "Short, sweet, and remarkably potent. The purest essence of the coffee bean, extracted quickly to capture the sweetest notes.",
+                "alternateName": "ريستريتو"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Classic Americano",
+                "description": "Bold espresso lengthened with hot water, offering a smooth, clean, and deeply satisfying body that keeps you company all day long.",
+                "alternateName": "أمريكانو كلاسيك"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "The StarC 1L Pot",
+                "description": "A generous sharing carafe of our freshly ground, vibrant filter coffee. Perfect for deep conversations and gathering around the table.",
+                "alternateName": "إبريق ستار سي (1 ليتر)"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "The Frost-Crown Cold Foam Latte",
+                "description": "A beautiful contrast of hot, bold espresso resting under a decadent, whipped layer of chilled, velvety sweet milk foam.",
+                "alternateName": "لاتيه الرغوة الباردة (التاج الثلجي)"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Shaken Iced Espresso",
+                "description": "Bold espresso vigorously shaken with ice until frosty, creating an incredibly smooth, chilled drink with a dense, frothy head.",
+                "alternateName": "آيس إسبريسو مخفوق"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Classic Italian Moka",
+                "description": "A timeless Italian tradition. Brewed under pressure in the Moka pot, this coffee is intensely rich, full-bodied, and velvety, capturing the soul of a Roman piazza.",
+                "alternateName": "موكا إيطالي كلاسيكي"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Arctic Iced Americano",
+                "description": "A crisp, deeply refreshing combination of rich espresso shot over ice. A pure, clean cooling awakening.",
+                "alternateName": "آيس أمريكانو القطب الشمالي"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "The Levantine Pearl",
+                "description": "Prepared direct-to-cup with ancient passion. Dark, robust, and leaving a lingering, nostalgic memory of old, warm alleyways..",
+                "alternateName": "لؤلؤة الشام"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://starccafe.com/#website",
+      "url": "https://starccafe.com/",
+      "name": "StarC Cafe",
+      "alternateName": "ستار سي كافيه",
+      "inLanguage": [
+        "en",
+        "ar"
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+
+
+<!----- Addition here --->
+<body>
+    <!-- Controls Container -->
+    <div class="controls-container">
+	<button class="action-btn" onclick="openManagement()" id="managementBtn">الإدارة</button>
+        <button class="action-btn" onclick="openBooking()" id="bookingBtn">حجز طاولة</button>
+        <a class="action-btn" href="about/?lang=ar" id="contactBtn" onclick="return goAbout(this)">من نحن</a>
+        <button class="action-btn" onclick="toggleTheme()" id="themeBtn">
+            <span>◐</span> <span id="themeBtnText">Light Theme</span>
+        </button>
+        <button class="action-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+    </div>
+<!---<a>tttttttttttttttttttttttttttttt</a>-->
+    <!-- Header / Branding -->
+    <header>
+        <div class="logo-container">
+            <span class="logo-star">★</span>
+            <h1 class="logo-title" data-en="StarC" data-ar="ستار سي">ستار سي</h1>
+            <div class="logo-subtitle" data-en="Cafe" data-ar="كافيه">كافيه</div>
+        </div>
+        
+        <!-- Header Social Buttons -->
+        <div class="header-socials">
+            <a class="social-btn facebook" href="https://www.facebook.com/profile.php?id=61594368716399" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.5V4.5H14C11.8 4.5 10 6.3 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.7c0-.4.2-.7.5-.7z"/></svg>
+                <span data-en="Facebook" data-ar="فيسبوك">فيسبوك</span>
+            </a>
+            <a class="social-btn instagram" href="https://www.instagram.com/starccafe.2026?utm_source=qr&stkn=MXV3aXA4aHQzZ2tqeA==" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6" fill="currentColor"/></svg>
+                <span data-en="Instagram" data-ar="إنستغرام">إنستغرام</span>
+            </a>
+            <a class="social-btn tiktok" href="https://www.tiktok.com/@starc.cafe?_r=1&_t=ZG-99jH4IJuaSP" target="_blank" rel="noopener" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.3 2.4 1.9 4 4.5 4.3"/></svg>
+                <span data-en="TikTok" data-ar="تيك توك">تيك توك</span>
+            </a>
+            <a class="social-btn whatsapp" href="https://wa.me/963984609240" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8L4 20z"/><path d="M9.2 8.8c.4 2.4 2.6 4.6 5 5l1.1-1.2-1.7-.9-.8.7c-.9-.4-1.8-1.3-2.2-2.2l.7-.8-.9-1.7z"/></svg>
+                <span data-en="WhatsApp" data-ar="واتساب">واتساب</span>
+            </a>
+        </div>
+
+        <p class="hero-tagline-ar">"رحلة عبر القهوة في مهد الحضارة إلى أنحاء العالم"</p>
+    
+
+<div class="container">
+	<h2 class="hero-tagline-ar">"   تصفح قائمتنا المميزة     "</h2>
+	 </div>
+</header>
+<!--- Body start here -->
+
+ <!--   
+<div class="container">
+	<h2 class="section-title">Signature Menu</h2>
+	<h2 class="section-title-ar">"   تصفح قائمتنا المميزة     "</h2>
+    -->
+ 
+
+        <div class="menu-grid">
+            <!-- Item 1: The Velvet Espresso -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/the-velvet-espresso.webp" alt="The Velvet Espresso" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>The Velvet Espresso</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">The Velvet Espresso</span>
+                    </div>
+                    <div class="item-title-ar">الإسبريسو المخملي</div>
+                    <p class="item-desc-ar">جرعة مكثفة وقوية من الحرفية الخالصة تتوج برغوة بندقية غنية تحمل نغمات الشوكولاتة الداكنة. الصحوة المثالية للحواس.</p>
+                </div>
+            </div>
+
+            <!-- Item 2: Espresso Doppio -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/espresso-doppio.webp" alt="Espresso Doppio" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Espresso Doppio</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">Espresso Doppio</span>
+                    </div>
+                    <div class="item-title-ar">إسبريسو دوبل (مزدوج)</div>
+                    <p class="item-desc-ar">ضعف الشغف، ضعف القوة. جرعة مزدوجة مركزة مصممة لأولئك الذين يقدرون العمق الحقيقي والنقي لحبة البن.</p>
+                </div>
+            </div>
+
+            <!-- Item 3: Caffè Crema -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/caffe-crema.webp" alt="Caffè Crema" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Caffè Crema</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">Caffè Crema</span>
+                    </div>
+                    <div class="item-title-ar">كافيه كريما</div>
+                    <p class="item-desc-ar">كلاسيكية عطرية طويلة التحضير مع طبقة ذهبية مخملية ناعمة، تقدم تجربة قهوة متوازنة وغنية القوام.</p>
+                </div>
+            </div>
+
+            <!-- Item 4: Signature Caffè Latte -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/signature-caffe-latte.webp" alt="Signature Caffè Latte" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Signature Caffè Latte</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">Signature Caffè Latte</span>
+                    </div>
+                    <div class="item-title-ar">كافيه لاتيه المتميز</div>
+                    <p class="item-desc-ar">مزيج لطيف ومتناغم من الإسبريسو الغني والحليب المبخر، تعلوه طبقة رقيقة من الرغوة الحريرية الناعمة. النعومة في كوب.</p>
+                </div>
+            </div>
+
+            <!-- Item 5: The StarC Cappuccino -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/the-starc-cappuccino.webp" alt="The StarC Cappuccino" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>The StarC Cappuccino</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">The StarC Cappuccino</span>
+                    </div>
+                    <div class="item-title-ar">كابتشينو ستار سي</div>
+                    <p class="item-desc-ar">التحفة الإيطالية الخالدة. أجزاء متساوية من الإسبريسو القوي، الحليب الدافئ، وقليل من الرغوة الناعمة.</p>
+                </div>
+            </div>
+
+            <!-- Item 6: Velvet Latte Macchiato -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/velvet-latte-macchiato.webp" alt="Velvet Latte Macchiato" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Velvet Latte Macchiato</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">Velvet Latte Macchiato</span>
+                    </div>
+                    <div class="item-title-ar">لاتيه ماكياتو المخملي</div>
+                    <p class="item-desc-ar">طبقات ساحرة بصرياً من الحليب الساخن، الإسبريسو المكثف، والرغوة الخفيفة. رحلة جميلة من النكهات من الرشفة الأولى وحتى الأخيرة.</p>
+                </div>
+            </div>
+
+            <!-- Item 7: Ristretto -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/ristretto.webp" alt="Ristretto" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Ristretto</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">Ristretto</span>
+                    </div>
+                    <div class="item-title-ar">ريستريتو</div>
+                    <p class="item-desc-ar">قصيرة حلوة وقوية المفعول بشكل ملحوظ. الجوهر الأنقى لحبة القهوة، مستخلص بسرعة لالتقاط أحلى النغمات.</p>
+                </div>
+            </div>
+
+            <!-- Item 8: Classic Americano -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/classic-americano.webp" alt="Classic Americano" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Classic Americano</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">Classic Americano</span>
+                    </div>
+                    <div class="item-title-ar">أمريكانو كلاسيك</div>
+                    <p class="item-desc-ar">إسبريسو قوي ممدد بالماء الساخن يقدم قواماً ناعماً، نقياً، وممتعاً للغاية يرافقك طوال اليوم.</p>
+                </div>
+            </div>
+
+            <!-- Item 9: The StarC 1L Pot -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/the-starc-1l-pot.webp" alt="The StarC 1L Pot" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>The StarC 1L Pot</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">The StarC 1L Pot</span>
+                    </div>
+                    <div class="item-title-ar">إبريق ستار سي (1 ليتر)</div>
+                    <p class="item-desc-ar">إبريق مشاركة سخي من قهوتنا المفلترة الطازجة والمليئة بالحيوية. مثالي للمحادثات العميقة والاجتماعات حول الطاولة.</p>
+                </div>
+            </div>
+
+            <!-- Item 10: The Frost-Crown Cold Foam Latte -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/the-frost-crown-cold-foam-latte.webp" " alt="The Frost-Crown Cold Foam Latte" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Frost-Crown Cold Foam Latte</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">The Frost-Crown Cold Foam Latte</span>
+                    </div>
+                    <div class="item-title-ar">لاتيه الرغوة الباردة (التاج الثلجي)</div>
+                    <p class="item-desc-ar">تباين ساحر بين الإسبريسو الساخن والقوي، يستقر تحت طبقة مخملية فاخرة ومخفوقة من رغوة الحليب الحلوة والمبردة.</p>
+                </div>
+            </div>
+
+            <!-- Item 11: Shaken Iced Espresso -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/shaken-iced-espresso.webp" alt="Shaken Iced Espresso" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Shaken Iced Espresso</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">Shaken Iced Espresso</span>
+                    </div>
+                    <div class="item-title-ar">آيس إسبريسو مخفوق</div>
+                    <p class="item-desc-ar">إسبريسو قوي مخفوق بقوة مع الثلج حتى يبرد تماماً، ليخلق مشروباً مثلجاً وناعماً للغاية مع رغوة كثيفة وغنية.</p>
+                </div>
+            </div>
+
+            <!-- Item 12: Classic Italian Moka -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/classic-italian-moka.webp" alt="Classic Italian Moka" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Classic Italian Moka</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">Classic Italian Moka</span>
+                    </div>
+                    <div class="item-title-ar">موكا إيطالي كلاسيكي</div>
+                    <p class="item-desc-ar">تقليد إيطالي خالد. يتم تحضير هذه القهوة تحت الضغط في وعاء الموكا (Moka)، وهي غنية بشكل مكثف كاملة القوام، ومخملية وتجسد روح ساحة رومانية.</p>
+                </div>
+            </div>
+
+            <!-- Item 13: Arctic Iced Americano -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/arctic-iced-americano.webp"" alt="Arctic Iced Americano" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Arctic Iced Americano</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">Arctic Iced Americano</span>
+                    </div>
+                    <div class="item-title-ar">آيس أمريكانو القطب الشمالي</div>
+                    <p class="item-desc-ar">مزيج نقي ومنعش للغاية من الإسبريسو الغني المسكوب فوق الثلج. صحوة باردة ونقية.</p>
+                </div>
+            </div>
+
+        
+
+
+
+<!-- Item 14: Espresso Doppio -->
+            <div class="menu-card">
+                <div class="product-img-container">
+                    <img class="product-img" loading="lazy" decoding="async" src="images/menu/the-levantine-pearl.webp" alt="The Levantine Pearl" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 300 200\'><rect width=\'100%\' height=\'100%\' fill=\'%2318100c\'/><text x=\'50%\' y=\'50%\' fill=\'%23cba135\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\'>Espresso Doppio</text></svg>'">
+                </div>
+                <div class="menu-card-body">
+                    <div class="item-header">
+                        <span class="item-title-en">The Levantine Pearl</span>
+                    </div>
+                    <div class="item-title-ar">لؤلؤة الشام</div>
+                    <p class="item-desc-ar">محضرة مباشرة في الكوب بشغف ممتد عبر الأزمان،داكنة،قوية وتترك أثراً دافئاُ وذكرى حنين لحاراتنا القديمة </p>
+                </div>
+            </div>
+
+        </div>
+
+
+
+<!-- Body here finish-->
+
+
+    <div class="container">
+        <!-- Map Section -->
+        <div class="map-section">
+            <div class="map-header-container">
+                <h2 class="section-title" id="visitTitle">زورونا</h2>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=33.4879332,36.3525111" target="_blank" rel="noopener" class="directions-btn">
+                    <span>📍</span> <span id="directionsText">احصل على الاتجاهات</span>
+                </a>
+            </div>
+            <div class="map-wrapper">
+                <iframe title="StarC Cafe on Google Maps" loading="lazy" width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?q=StarC+Cafe&ll=33.4879332,36.3525111&t=&z=17&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+<!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeBooking()">&times;</span>
+            <h3 style="color: var(--gold-primary); font-family: var(--font-heading);" data-en="Book a Table" data-ar="حجز طاولة">حجز طاولة</h3>
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <label for="name" data-en="Name" data-ar="الاسم">الاسم</label>
+                <input type="text" id="name" required placeholder="اسمك الكامل" data-ph-en="Your full name" data-ph-ar="اسمك الكامل">
+                
+                <label for="phone" data-en="Phone Number" data-ar="رقم الهاتف">رقم الهاتف</label>
+                <input type="tel" id="phone" required placeholder="رقم هاتفك" data-ph-en="Your phone number" data-ph-ar="رقم هاتفك">
+                
+                <label for="guests" data-en="Number of Guests" data-ar="عدد الضيوف">عدد الضيوف</label>
+                <select id="guests">
+                    <option value="1" data-en="1 Person" data-ar="شخص واحد">شخص واحد</option>
+                    <option value="2" data-en="2 People" data-ar="شخصان">شخصان</option>
+                    <option value="3" data-en="3 People" data-ar="3 أشخاص">3 أشخاص</option>
+                    <option value="4" data-en="4 People" data-ar="4 أشخاص">4 أشخاص</option>
+                    <option value="5+" data-en="5+ People" data-ar="5 أشخاص أو أكثر">5 أشخاص أو أكثر</option>
+                </select>
+                
+                <label for="bookingDate" data-en="Date" data-ar="التاريخ">التاريخ</label>
+                <input type="date" id="bookingDate" required>
+                
+                <label for="time" data-en="Time" data-ar="الوقت">الوقت</label>
+                <input type="time" id="time" required>
+                
+                <button type="submit" class="submit-btn" data-en="Confirm Booking" data-ar="تأكيد الحجز">تأكيد الحجز</button>
+            </form>
+            <div id="bookingStatus" class="status-msg"></div>
+        </div>
+    </div>
+
+    <!-- Stamp Modal -->
+    <div id="stampModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeStampModal()">&times;</span>
+            <h3 style="color: var(--gold-primary); font-family: var(--font-heading);">ختم الولاء</h3>
+            <form id="stampForm" onsubmit="handleStamp(event)">
+                <label for="stampPhone">رقم جوال العميل</label>
+                <input type="tel" id="stampPhone" required placeholder="09xx xxx xxx" autocomplete="off">
+                <button type="submit" class="submit-btn">إضافة ختم</button>
+            </form>
+            <div id="stampStatus" class="status-msg"></div>
+        </div>
+    </div>
+
+
+<!-- Management Modal -->
+<div id="managementModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeManagement()">&times;</span>
+        <h3 id="managementTitle" style="color: var(--gold-primary); font-family: var(--font-heading);">الإدارة</h3>
+
+        <!-- Login: shown until a correct password is entered -->
+        <form id="mgmtLogin" onsubmit="handleMgmtLogin(event)" style="display:none">
+            <label for="mgmtPassword" id="mgmtPwLabel">Password</label>
+            <input type="password" id="mgmtPassword" required autocomplete="current-password">
+            <button type="submit" class="submit-btn" id="mgmtEnterBtn">Enter</button>
+        </form>
+        <div id="mgmtStatus" class="status-msg"></div>
+
+        <!-- The buttons: hidden until logged in. Manager password = all buttons, Employee password = Invoice + Employee + Add Stamp + Task Calendar -->
+        <div id="mgmtMenu" style="display:none">
+            <div class="management-menu">
+                <!-- Put each link in data-link="" when you have it -->
+                <button class="submit-btn" id="invoiceBtn" data-link="/Accounting/starc-billing.html" onclick="goToLink(this)">الفاتورة</button>
+                <button class="submit-btn" id="managerBtn" data-link="/managementAccount/" onclick="goToLink(this)">المدير</button>
+                <button class="submit-btn" id="employeeBtn" data-link="" onclick="goToLink(this)">الموظف</button>
+                <button class="submit-btn" id="stampModalBtn" onclick="closeManagement(); openStampModal()">☕ إضافة ختم</button>
+                <button class="submit-btn" id="calendarBtn" data-link="/T/" onclick="goToLink(this)">📅 جدول المهام</button>
+            </div>
+            <button type="button" class="submit-btn" id="mgmtLockBtn" onclick="mgmtLogout()">Lock</button>
+        </div>
+    </div>
+</div>
+    <!-- Footer new -->
+     <footer>
+        <!-- Footer Social Buttons -->
+        <div class="social-links">
+            <a class="social-btn facebook" href="https://www.facebook.com/profile.php?id=61594368716399" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.5V4.5H14C11.8 4.5 10 6.3 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.7c0-.4.2-.7.5-.7z"/></svg>
+                <span data-en="Facebook" data-ar="فيسبوك">فيسبوك</span>
+            </a>
+            <a class="social-btn instagram" href="https://www.instagram.com/starccafe.2026?utm_source=qr&stkn=MXV3aXA4aHQzZ2tqeA==" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="0.6" fill="currentColor"/></svg>
+                <span data-en="Instagram" data-ar="إنستغرام">إنستغرام</span>
+            </a>
+            <a class="social-btn tiktok" href="https://www.tiktok.com/@starc.cafe?_r=1&_t=ZG-99jH4IJuaSP" target="_blank" rel="noopener" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.3 2.4 1.9 4 4.5 4.3"/></svg>
+                <span data-en="TikTok" data-ar="تيك توك">تيك توك</span>
+            </a>
+            <a class="social-btn whatsapp" href="https://wa.me/963984609240" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8L4 20z"/><path d="M9.2 8.8c.4 2.4 2.6 4.6 5 5l1.1-1.2-1.7-.9-.8.7c-.9-.4-1.8-1.3-2.2-2.2l.7-.8-.9-1.7z"/></svg>
+                <span data-en="WhatsApp" data-ar="واتساب">واتساب</span>
+            </a>
+        </div>
+        <p class="copyright" id="copyrightText">&copy; 2026 ستار سي كافيه. جميع الحقوق محفوظة</p>
+    </footer>
+
+    <!-- Management login (config first, then the login helper) -->
+    <script src="starc-config.js"></script>
+    <script src="starc-auth.js"></script>
+
+    <script>
+        // Decimal coordinates derived from: 33°29'16.6"N 36°21'09.2"E -> 33.487944, 36.352556
+
+        // Text of the theme button: shows the theme you will switch to, in the page language
+        function themeLabel() {
+            const ar = document.documentElement.getAttribute('dir') === 'rtl';
+            const dark = document.documentElement.getAttribute('data-theme') === 'dark-espresso';
+            document.getElementById('themeBtnText').textContent = ar ? (dark ? 'المظهر الفاتح' : 'المظهر الداكن') : (dark ? 'Light Theme' : 'Dark Theme');
+        }
+        // Translates everything marked data-en / data-ar (and placeholders marked data-ph-en / data-ph-ar)
+        function applyLangText() {
+            const ar = document.documentElement.getAttribute('dir') === 'rtl';
+            document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.getAttribute(ar ? 'data-ar' : 'data-en'); });
+            document.querySelectorAll('[data-ph-en]').forEach(el => { el.placeholder = el.getAttribute(ar ? 'data-ph-ar' : 'data-ph-en'); });
+            themeLabel();
+        }
+
+        // Theme Toggle (page loads in the dark theme by default)
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeBtnText = document.getElementById('themeBtnText');
+            if (html.getAttribute('data-theme') === 'dark-espresso') {
+                html.removeAttribute('data-theme');
+                themeLabel();
+            } else {
+                html.setAttribute('data-theme', 'dark-espresso');
+                themeLabel();
+            }
+        }
+
+
+        // Language Toggle
+        function toggleLanguage() { location.href = '/en/'; }
+
+        // Modals Control
+	function closeManagement() { document.getElementById('managementModal').style.display = 'none'; }
+
+// Opens the link stored in data-link. Does nothing while it is empty.
+function goToLink(btn) {
+    const url = btn.dataset.link;
+    if (url) window.open(url, '_blank', 'noopener');
+}
+
+// ===== Management login (the password is checked on the server; see starc-auth.js) =====
+// Manager password  -> Invoice + Manager + Employee + Add Stamp buttons
+// Employee password -> Invoice + Employee + Add Stamp buttons only
+const MGMT_TXT = {
+  en: { pw:'Password', enter:'Enter', lock:'Lock', wrong:'Wrong password.', locked:'Too many wrong tries. Wait 15 minutes.',
+        network:'Could not reach the server. Check the internet connection.', config:'Not set up yet.' },
+  ar: { pw:'كلمة المرور', enter:'دخول', lock:'قفل', wrong:'كلمة المرور غير صحيحة.', locked:'محاولات خاطئة كثيرة. انتظر 15 دقيقة.',
+        network:'تعذّر الاتصال بالخادم. تحقق من الإنترنت.', config:'لم يتم الإعداد بعد.' }
+};
+const mgmtT = k => MGMT_TXT[document.documentElement.getAttribute('dir') === 'rtl' ? 'ar' : 'en'][k];
+function refreshMgmtText() {
+    document.getElementById('mgmtPwLabel').textContent = mgmtT('pw');
+    document.getElementById('mgmtEnterBtn').textContent = mgmtT('enter');
+    document.getElementById('mgmtLockBtn').textContent = mgmtT('lock');
+}
+function applyRole(role) {
+    document.getElementById('mgmtLogin').style.display = role ? 'none' : 'flex';
+    document.getElementById('mgmtMenu').style.display  = role ? 'block' : 'none';
+    document.getElementById('managerBtn').style.display = role === 'manager' ? '' : 'none';
+    document.getElementById('mgmtStatus').textContent = '';
+}
+function openManagement() {
+    document.getElementById('managementModal').style.display = 'flex';
+    refreshMgmtText();
+    applyRole(window.STARC ? STARC.role() : null);
+    const pw = document.getElementById('mgmtPassword');
+    if (pw.offsetParent) pw.focus();
+}
+async function handleMgmtLogin(e) {
+    e.preventDefault();
+    const pw = document.getElementById('mgmtPassword'), st = document.getElementById('mgmtStatus');
+    st.style.color = 'var(--gold-primary)';
+    st.textContent = '';
+    if (!window.STARC) { st.textContent = 'starc-auth.js not found'; return; }
+    const res = await STARC.login(pw.value);
+    pw.value = '';
+    if (res.ok) applyRole(res.role); else st.textContent = mgmtT(res.error) || '';
+}
+function mgmtLogout() { if (window.STARC) STARC.logout(); applyRole(null); }
+
+        function openBooking() {
+            const d = new Date();
+            const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            const dateInput = document.getElementById('bookingDate');
+            dateInput.min = today;
+            if (!dateInput.value) dateInput.value = today;
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+        function closeBooking() { document.getElementById('bookingModal').style.display = 'none'; document.getElementById('bookingStatus').textContent = ''; }
+
+        function goAbout(a) {
+            var q = [];
+            if (document.documentElement.getAttribute('dir') === 'rtl') q.push('lang=ar');
+            if (document.documentElement.getAttribute('data-theme') !== 'dark-espresso') q.push('theme=light');
+            a.href = 'about/' + (q.length ? '?' + q.join('&') : '');
+            return true;
+        }
+
+        let stampOpId = '';
+        function openStampModal() { stampOpId = ''; document.getElementById('stampModal').style.display = 'flex'; }
+        function closeStampModal() { document.getElementById('stampModal').style.display = 'none'; document.getElementById('stampStatus').textContent = ''; }
+
+        // Form Handlers
+        // WhatsApp number that receives the bookings (same number as the footer button)
+        const BOOKING_WHATSAPP = '963984609240';
+
+        function handleBooking(e) {
+            e.preventDefault();
+            const status = document.getElementById('bookingStatus');
+            const name   = document.getElementById('name').value.trim();
+            const phone  = document.getElementById('phone').value.trim();
+            const guests = document.getElementById('guests').value;
+            const date   = document.getElementById('bookingDate').value;
+            const time   = document.getElementById('time').value;
+
+            const text =
+                'New table booking - StarC Cafe\n' +
+                'Name: ' + name + '\n' +
+                'Phone: ' + phone + '\n' +
+                'Guests: ' + guests + '\n' +
+                'Date: ' + date + '\n' +
+                'Time: ' + time;
+
+            const url = 'https://wa.me/' + BOOKING_WHATSAPP + '?text=' + encodeURIComponent(text);
+
+            // Opened directly inside the submit click so phones do not block it
+            window.open(url, '_blank', 'noopener');
+
+            status.style.color = 'var(--gold-primary)';
+            status.textContent = (document.documentElement.lang === 'ar')
+                ? 'تم فتح واتساب، اضغط إرسال لتأكيد الحجز'
+                : 'WhatsApp opened - press Send to confirm your booking';
+            document.getElementById('bookingForm').reset();
+            setTimeout(closeBooking, 4000);
+        }
+
+        async function handleStamp(e) {
+            e.preventDefault();
+            const status = document.getElementById('stampStatus'), btn = e.target.querySelector('button[type=submit]');
+            const ar = document.documentElement.getAttribute('dir') === 'rtl';
+            status.style.color = 'var(--gold-primary)';
+            if (!window.STARC || !STARC.token()) { status.textContent = ar ? 'سجّل الدخول من قائمة الإدارة أولاً.' : 'Please log in from the Management menu first.'; return; }
+            if (!stampOpId) stampOpId = crypto.randomUUID();
+            btn.disabled = true; status.textContent = '...';
+            try {
+                const r = await fetch(STARC_CONFIG.url, { method: 'POST', body: JSON.stringify({ action: 'stamp_add', token: STARC.token(), opId: stampOpId, phone: document.getElementById('stampPhone').value }) });
+                const j = await r.json();
+                if (!j.ok) {
+                    status.textContent = j.error === 'phone' ? (ar ? 'رقم الجوال غير صحيح.' : 'Invalid mobile number.')
+                        : j.error === 'auth' ? (ar ? 'انتهت الجلسة، سجّل الدخول من جديد.' : 'Session expired - log in again from Management.')
+                        : (ar ? 'تعذّر إضافة الختم.' : 'Could not add the stamp.');
+                    return;
+                }
+                if (j.dup) { stampOpId = ''; status.textContent = ar ? 'تمت إضافة هذا الختم من قبل.' : 'This stamp was already added.'; return; }
+                stampOpId = '';
+                const c = j.coupon, n = j.count, rem = j.remaining;
+                const link = location.origin + '/coupon.html?c=' + (c ? c.code : '');
+                const msg = c
+                    ? 'StarC Cafe: congrats, our loyal customer! That was your 4th stamp - you have a free of charge cup of coffee ☕\nCoupon code: ' + c.code + '\nShow your QR code at the cashier: ' + link + '\nValid until ' + c.validUntil
+                      + '\n\nStarC Cafe: مبروك يا عميلنا الوفي! هذا هو ختمك الرابع وقد ربحت كوب قهوة مجاني ☕\nرمز الكوبون: ' + c.code + '\nأظهر رمز QR للكاشير: ' + link + '\nصالح حتى ' + c.validUntil
+                    : 'StarC Cafe: thank you! You now have ' + n + ' stamp' + (n > 1 ? 's' : '') + '. ' + rem + ' more to get a free cup of coffee ☕'
+                      + '\n\nStarC Cafe: شكراً لك! لديك ' + n + ' ختم. تبقّى ' + rem + ' للحصول على كوب قهوة مجاني ☕';
+                status.textContent = c ? (ar ? 'الختم الرابع! تم إنشاء كوبون القهوة المجانية.' : '4th stamp! Free-cup coupon created.')
+                                       : (ar ? 'تمت إضافة الختم (' + n + ' من 4).' : 'Stamp added (' + n + ' of 4).');
+                const a = document.createElement('a');
+                a.className = 'submit-btn'; a.target = '_blank'; a.rel = 'noopener';
+                a.style.cssText = 'display:block;margin-top:12px;text-align:center;text-decoration:none;';
+                a.href = 'https://wa.me/' + j.phone + '?text=' + encodeURIComponent(msg);
+                a.textContent = ar ? 'إرسال الرسالة عبر واتساب' : 'Send WhatsApp message to customer';
+                status.appendChild(a);
+                document.getElementById('stampForm').reset();
+            } catch (err) {
+                status.textContent = ar ? 'تعذّر الاتصال بالخادم.' : 'Could not reach the server.';
+            } finally { btn.disabled = false; }
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+        applyLangText();
+    </script>
+</body>
+</html>
+
