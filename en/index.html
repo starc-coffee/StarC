@@ -758,7 +758,7 @@
     <div class="controls-container">
 	<button class="action-btn" onclick="openManagement()" id="managementBtn">Management</button>
         <button class="action-btn" onclick="openBooking()" id="bookingBtn">Book a Table</button>
-        <a class="action-btn" href="about/" id="contactBtn" onclick="return goAbout(this)">About Us</a>
+        <a class="action-btn" href="/en/about/" id="contactBtn" onclick="return goAbout(this)">About Us</a>
         <button class="action-btn" onclick="toggleTheme()" id="themeBtn">
             <span>◐</span> <span id="themeBtnText">Light Theme</span>
         </button>
@@ -1237,10 +1237,7 @@ function mgmtLogout() { if (window.STARC) STARC.logout(); applyRole(null); }
         function closeBooking() { document.getElementById('bookingModal').style.display = 'none'; document.getElementById('bookingStatus').textContent = ''; }
 
         function goAbout(a) {
-            var q = [];
-            if (document.documentElement.getAttribute('dir') === 'rtl') q.push('lang=ar');
-            if (document.documentElement.getAttribute('data-theme') !== 'dark-espresso') q.push('theme=light');
-            a.href = 'about/' + (q.length ? '?' + q.join('&') : '');
+            a.href = '/en/about/' + (document.documentElement.getAttribute('data-theme') === 'dark-espresso' ? '' : '?theme=light');
             return true;
         }
 
