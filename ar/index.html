@@ -33,6 +33,7 @@
     <meta name="twitter:description" content="ستار سي كافيه في دمشق: قهوة حقيقية من الشرق والغرب، تُطحن حبوبها لكل كوب.">
     <title>ستار سي كافيه دمشق | قهوة من الشرق والغرب</title>
     <!-- Custom Favicon: Gold Star Logo -->
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -593,7 +594,12 @@
         }
         h1.logo-title { font-weight: inherit; }
         a.action-btn { text-decoration: none; }
-    </style>
+    .page-heading{font-size:1rem;font-weight:400;text-align:center;color:var(--gold-primary);margin:8px auto 14px;padding:0 16px}
+.about-intro{max-width:720px;margin:32px auto;padding:0 20px;text-align:center;line-height:1.9}
+.about-intro h2{color:var(--gold-primary);font-size:1.4rem}
+.page-links{display:flex;gap:24px;justify-content:center;margin:12px 0}
+.page-links a{color:var(--gold-primary)}
+</style>
 
     <!-- Business data for search engines -->
     <script type="application/ld+json">
@@ -769,9 +775,10 @@
     <header>
         <div class="logo-container">
             <span class="logo-star">★</span>
-            <h1 class="logo-title" data-en="StarC" data-ar="ستار سي">ستار سي</h1>
+            <div class="logo-title" data-en="StarC" data-ar="ستار سي">ستار سي</div>
             <div class="logo-subtitle" data-en="Cafe" data-ar="كافيه">كافيه</div>
         </div>
+        <h1 class="page-heading">ستار سي كافيه دمشق | قهوة من الشرق والغرب</h1>
         
         <!-- Header Social Buttons -->
         <div class="header-socials">
@@ -1116,7 +1123,15 @@
     </div>
 </div>
     <!-- Footer new -->
-     <footer>
+     <section class="about-intro">
+    <h2>قهوة من الشرق والغرب في جرمانا</h2>
+    <p>ما هي القهوة الحقيقية؟ هي القهوة كما تُحضَّر وتُشرب في مكانها الأصلي. في ستار سي كافيه تشرب القهوة وتشعر أنك في بلدها. في الطابق الأرضي نأخذك إلى الغرب: ركن أمريكي، وركن إيطالي، وركن أوروبي. وفي الطابق العلوي تعود إلى الشرق، إلى أجواء دمشقية تقليدية.</p>
+    <p>نلتزم بأربعة وعود: حبوب مميزة مستوردة من موطن كل ركن، تُطحن لفنجانك وحده لحظة طلبك له، وماء متوازن كيميائياً ليُظهر نكهة القهوة، وقهوة حقيقية وصافية بلا خلطات جاهزة ولا مساحيق.</p>
+    <p>نفتح أبوابنا من الساعة 12:30 ظهراً حتى 12:30 بعد منتصف الليل، في الكورنيش الشمالي، جرمانا، دمشق.</p>
+    <nav class="page-links"><a href="/ar/about/">من نحن</a><a href="/en/">English</a></nav>
+</section>
+
+    <footer>
         <!-- Footer Social Buttons -->
         <div class="social-links">
             <a class="social-btn facebook" href="https://www.facebook.com/profile.php?id=61594368716399" target="_blank" rel="noopener" aria-label="Facebook">
