@@ -33,6 +33,7 @@
     <meta name="twitter:description" content="StarC Cafe in Damascus: real coffee from East and West, with beans ground for each cup.">
     <title>StarC Cafe Damascus | Coffee from East and West</title>
     <!-- Custom Favicon: Gold Star Logo -->
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -593,7 +594,12 @@
         }
         h1.logo-title { font-weight: inherit; }
         a.action-btn { text-decoration: none; }
-    </style>
+    .page-heading{font-size:1rem;font-weight:400;text-align:center;color:var(--gold-primary);margin:8px auto 14px;padding:0 16px}
+.about-intro{max-width:720px;margin:32px auto;padding:0 20px;text-align:center;line-height:1.9}
+.about-intro h2{color:var(--gold-primary);font-size:1.4rem}
+.page-links{display:flex;gap:24px;justify-content:center;margin:12px 0}
+.page-links a{color:var(--gold-primary)}
+</style>
 
     <!-- Business data for search engines -->
     <script type="application/ld+json">
@@ -769,9 +775,10 @@
     <header>
         <div class="logo-container">
             <span class="logo-star">★</span>
-            <h1 class="logo-title" data-en="StarC" data-ar="ستار سي">StarC</h1>
+            <div class="logo-title" data-en="StarC" data-ar="ستار سي">StarC</div>
             <div class="logo-subtitle" data-en="Cafe" data-ar="كافيه">Cafe</div>
         </div>
+        <h1 class="page-heading">StarC Cafe Damascus | Coffee from East and West</h1>
         
         <!-- Header Social Buttons -->
         <div class="header-socials">
@@ -1116,7 +1123,15 @@
     </div>
 </div>
     <!-- Footer new -->
-     <footer>
+     <section class="about-intro">
+    <h2>Coffee from East and West in Jaramana</h2>
+    <p>What is real coffee? It’s coffee made and drunk in the place it comes from. At StarC Cafe you drink coffee and feel like you’re in its homeland. Downstairs we take you West, with an American corner, an Italian corner and a European corner. Upstairs you return to the East, to a traditional Damascene atmosphere.</p>
+    <p>We keep four promises: special beans imported from each section’s own region, ground for your cup alone the moment you order, chemically balanced water that brings out the coffee’s flavor, and real, pure coffee with no ready-made mixes or powders.</p>
+    <p>We are open from 12:30 PM to 12:30 AM on Al-Kornish Al-Shamali, Jaramana, Damascus.</p>
+    <nav class="page-links"><a href="/en/about/">About Us</a><a href="/ar/">العربية</a></nav>
+</section>
+
+    <footer>
         <!-- Footer Social Buttons -->
         <div class="social-links">
             <a class="social-btn facebook" href="https://www.facebook.com/profile.php?id=61594368716399" target="_blank" rel="noopener" aria-label="Facebook">
