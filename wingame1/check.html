@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><title>التحقق من الجوائز</title><meta name="robots" content="noindex"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#1b120d;color:#f3eadc;font-family:Tahoma,Arial,sans-serif;text-align:center;padding:16px}
+main{max-width:420px;margin:auto}h1{color:#d4af37;font-size:1.5rem}
+input,button,.btn{font:inherit;font-size:1.1rem;box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #d4af37}
+input{text-align:center}button,.btn{display:block;background:#d4af37;color:#1b120d;font-weight:bold;text-decoration:none}
+button:disabled{opacity:.5}.box{border:1px solid #d4af37;border-radius:14px;padding:14px;margin:14px 0;line-height:1.8}
+.code{font-size:2rem;letter-spacing:4px;color:#d4af37;direction:ltr}
+.wrap{position:relative;width:300px;height:300px;margin:20px auto;direction:ltr}
+#wheel{width:100%;height:100%;border-radius:50%;border:4px solid #d4af37;box-sizing:border-box;position:relative;transition:transform 5s cubic-bezier(.15,.8,.15,1);background:conic-gradient(#7a4a22 0 36deg,#2f6b4f 0 72deg,#5a3418 0 108deg,#b8860b 0 144deg,#7a4a22 0 180deg,#2f6b4f 0 216deg,#5a3418 0 252deg,#555 0 288deg,#7a4a22 0 324deg,#a0522d 0)}
+#wheel span{position:absolute;left:50%;top:50%;width:80px;margin:-10px 0 0 -40px;font-size:.85rem;font-weight:bold;color:#fff}
+.pin{position:absolute;top:-14px;left:50%;margin-left:-14px;border:14px solid transparent;border-top:28px solid #fff;z-index:2}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>التحقق من الجوائز</h1>
+<input id="pw" type="password" placeholder="كلمة مرور الموظف أو المدير">
+<input id="q" placeholder="الرمز أو رقم الموبايل"><button id="find">بحث</button>
+<div id="out" class="box" hidden></div><button id="pay" hidden>تم تسليم الجائزة</button>
+</main><script>
+const $=id=>document.getElementById(id);let token,code;
+const api=async o=>(await fetch('/api/sync',{method:'POST',body:JSON.stringify(o)})).json();
+async function run(action,q){
+ $('out').hidden=false;$('pay').hidden=true;
+ try{
+  if(!token){const l=await api({action:'login',password:$('pw').value});if(!l.ok){$('out').textContent='كلمة المرور غير صحيحة أو محظورة مؤقتاً';return}token=l.token;$('pw').hidden=true}
+  const r=await api({action,q,token});
+  if(!r.ok){if(r.error==='auth'){token=null;$('pw').hidden=false}$('out').textContent=r.error==='not found'?'غير موجود':'تعذر تنفيذ العملية';return}
+  const w=r.row;code=w.code;
+  const st=w.prize==='L'?'لم يربح':w.used_at?'⛔ سُلّمت الجائزة سابقاً':r.expired?'⛔ انتهت الصلاحية':'✅ صالحة';
+  $('out').innerText=[{D:'حسم 35%',C:'فنجان مجاني',M500:'500 ليرة قديمة (5 جديدة)',M1000:'1000 ليرة قديمة (10 جديدة)',L:'حظ أوفر'}[w.prize],'الرمز: '+w.code,'الموبايل: '+w.phone,'صالح حتى: '+w.expires,st].join('\n');
+  $('pay').hidden=!(w.prize!=='L'&&!w.used_at&&!r.expired);
+ }catch(e){$('out').textContent='تعذر الاتصال'}
+}
+$('find').onclick=()=>run('win_get',$('q').value);
+$('pay').onclick=()=>{$('pay').hidden=true;run('win_pay',code)};
+</script></body></html>
