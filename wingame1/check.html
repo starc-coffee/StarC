@@ -15,7 +15,7 @@ button:disabled{opacity:.5}.box{border:1px solid #d4af37;border-radius:14px;padd
 <h1>التحقق من الجوائز</h1>
 <input id="pw" type="password" placeholder="كلمة مرور الموظف أو المدير">
 <input id="q" placeholder="الرمز أو رقم الموبايل"><button id="find">بحث</button>
-<div id="out" class="box" hidden></div><button id="pay" hidden>تم تسليم الجائزة</button>
+<div id="out" class="box" hidden></div><button id="pay" hidden>تم تسليم الجائزة</button><button id="csv">تنزيل قائمة اللاعبين (للمدير)</button>
 </main><script>
 const $=id=>document.getElementById(id);let token,code;
 const api=async o=>(await fetch('/api/sync',{method:'POST',body:JSON.stringify(o)})).json();
@@ -26,11 +26,26 @@ async function run(action,q){
   const r=await api({action,q,token});
   if(!r.ok){if(r.error==='auth'){token=null;$('pw').hidden=false}$('out').textContent=r.error==='not found'?'غير موجود':'تعذر تنفيذ العملية';return}
   const w=r.row;code=w.code;
-  const st=w.prize==='L'?'لم يربح':w.used_at?'⛔ سُلّمت الجائزة سابقاً':r.expired?'⛔ انتهت الصلاحية':'✅ صالحة';
-  $('out').innerText=[{D:'حسم 35%',C:'فنجان مجاني',M500:'500 ليرة قديمة (5 جديدة)',M1000:'1000 ليرة قديمة (10 جديدة)',L:'حظ أوفر'}[w.prize],'الرمز: '+w.code,'الموبايل: '+w.phone,'صالح حتى: '+w.expires,st].join('\n');
-  $('pay').hidden=!(w.prize!=='L'&&!w.used_at&&!r.expired);
+  const names={P100000:'100000',P50000:'50000',P20000:'20000',P10000:'10000',P5000:'5000',P1000:'1000'};
+  const label=p=>names[p]?names[p]+' ليرة قديمة':p==='C'?'فنجان مجاني':'حسم 35%';
+  const st=w.used_at?'⛔ سُلّمت الجائزة سابقاً':r.expired?'⛔ انتهت الصلاحية':'✅ صالحة';
+  $('out').innerText=[label(w.prize),'الرمز: '+w.code,'الموبايل: '+w.phone,'صالح حتى: '+w.expires,st].join('\n');
+  $('pay').hidden=!(!w.used_at&&!r.expired);
  }catch(e){$('out').textContent='تعذر الاتصال'}
 }
+$('csv').onclick=async()=>{
+ $('out').hidden=false;$('pay').hidden=true;
+ try{
+  const l=await api({action:'login',password:$('pw').value});
+  const t=l.ok?l.token:token,r=await api({action:'win_list',token:t});
+  if(!r.ok){$('pw').hidden=false;$('out').textContent='اكتب كلمة مرور المدير ثم اضغط مرة أخرى';return}
+  const head=['التاريخ','الموبايل','الجائزة','الرمز','صالح حتى','تاريخ التسليم'];
+  const rows=r.rows.map(x=>[x.day,'="'+x.phone+'"',x.prize==='C'?'فنجان مجاني':x.prize==='D'?'حسم 35%':x.prize.slice(1)+' ليرة قديمة',x.code,x.expires,x.used_at||'']);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+[head,...rows].map(v=>v.join(',')).join('\r\n')],{type:'text/csv'}));
+  a.download='players.csv';a.click();$('out').textContent='عدد اللاعبين: '+rows.length;
+ }catch(e){$('out').textContent='تعذر الاتصال'}
+};
 $('find').onclick=()=>run('win_get',$('q').value);
 $('pay').onclick=()=>{$('pay').hidden=true;run('win_pay',code)};
 </script></body></html>

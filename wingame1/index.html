@@ -7,12 +7,13 @@ input{text-align:center}button,.btn{display:block;background:#d4af37;color:#1b12
 button:disabled{opacity:.5}.box{border:1px solid #d4af37;border-radius:14px;padding:14px;margin:14px 0;line-height:1.8}
 .code{font-size:2rem;letter-spacing:4px;color:#d4af37;direction:ltr}
 .wrap{position:relative;width:300px;height:300px;margin:20px auto;direction:ltr}
-#wheel{width:100%;height:100%;border-radius:50%;border:4px solid #d4af37;box-sizing:border-box;position:relative;transition:transform 5s cubic-bezier(.15,.8,.15,1);background:conic-gradient(#7a4a22 0 36deg,#2f6b4f 0 72deg,#5a3418 0 108deg,#b8860b 0 144deg,#7a4a22 0 180deg,#2f6b4f 0 216deg,#5a3418 0 252deg,#555 0 288deg,#7a4a22 0 324deg,#a0522d 0)}
+#wheel{width:100%;height:100%;border-radius:50%;border:4px solid #d4af37;box-sizing:border-box;position:relative;transition:transform 5s cubic-bezier(.15,.8,.15,1);background:conic-gradient(#b8860b 0deg 45deg,#7a4a22 45deg 90deg,#2f6b4f 90deg 135deg,#5a3418 135deg 180deg,#a0522d 180deg 225deg,#2f6b4f 225deg 270deg,#8b2f2f 270deg 315deg,#5a3418 315deg 360deg)}
 #wheel span{position:absolute;left:50%;top:50%;width:80px;margin:-10px 0 0 -40px;font-size:.85rem;font-weight:bold;color:#fff}
 .pin{position:absolute;top:-14px;left:50%;margin-left:-14px;border:14px solid transparent;border-top:28px solid #fff;z-index:2}
 [hidden]{display:none!important}
 </style></head><body><main>
 <h1>★ عجلة الحظ من ستار سي كافيه ★</h1>
+<div id="left" class="box" hidden></div>
 <div class="wrap"><div class="pin"></div><div id="wheel"></div></div>
 <div id="form"><input id="phone" type="tel" inputmode="tel" placeholder="رقم موبايلك 09xxxxxxxx"><button id="go">أدر العجلة</button><div id="msg"></div></div>
 <div id="result" class="box" hidden></div>
@@ -22,21 +23,27 @@ button:disabled{opacity:.5}.box{border:1px solid #d4af37;border-radius:14px;padd
 <div class="box">الشروط: محاولة واحدة لكل شخص ورقم موبايل. الرمز صالح 14 يوماً. تُستلم الجائزة حضورياً في المقهى مع إبراز الرقم المسجل. اللعبة لأول 300 مشارك. نستخدم رقمك للتحقق من الجائزة</div>
 </main><script>
 const $=id=>document.getElementById(id);
-const L={D:'حسم 35%',C:'فنجان مجاني',M500:'500 ليرة',M1000:'1000 ليرة',L:'حظ أوفر'};
-['D','C','D','M500','D','C','D','L','D','M1000'].forEach((k,i)=>{const s=document.createElement('span');s.textContent=L[k];s.dir='rtl';s.style.transform='rotate('+(i*36+18)+'deg) translateY(-105px)';$('wheel').appendChild(s)});
-const load=()=>{try{return JSON.parse(localStorage.getItem('wingame1'))}catch(e){return null}};
+const L={P100000:'100000 ليرة',P50000:'50000 ليرة',P20000:'20000 ليرة',P10000:'10000 ليرة',P5000:'5000 ليرة',P1000:'1000 ليرة',C:'فنجان مجاني',D:'حسم 35%'};
+['P100000','D','P5000','C','P20000','P1000','P50000','P10000'].forEach((k,i)=>{const s=document.createElement('span');s.textContent=L[k];s.dir='rtl';s.style.transform='rotate('+(i*45+22.5)+'deg) translateY(-105px)';$('wheel').appendChild(s)});
+const load=()=>{try{return JSON.parse(localStorage.getItem('wingame1-v2'))}catch(e){return null}};
 function show(r){
- const name={D:'حسم 35% على فنجان قهوة',C:'فنجان قهوة مجاني',M500:'500 ليرة سورية قديمة (5 ليرات جديدة) نقداً',M1000:'1000 ليرة سورية قديمة (10 ليرات جديدة) نقداً'}[r.prize];
- $('result').innerHTML=r.prize==='L'?'<h1>حظ أوفر!</h1>لم تربح هذه المرة، ونرحب بك دائماً.':'<h1>مبروك! ربحت</h1><b>'+name+'</b><div class="code">'+r.code+'</div>رقمك: '+r.phone+'<br>صالح حتى: '+r.expires+'<br>صوّر هذه الشاشة، وتعال لاستلام جائزتك من ستار سي كافيه:<br><b>الكورنيش الشمالي، جرمانا، دمشق</b><br><span dir="ltr">F9Q3+52R</span><br>من 12:30 ظهراً حتى 12:30 ليلاً';
+ const cash={P100000:100000,P50000:50000,P20000:20000,P10000:10000,P5000:5000,P1000:1000}[r.prize];
+ const name=cash?cash+' ليرة سورية قديمة ('+cash/100+' ليرة جديدة) نقداً':r.prize==='C'?'فنجان قهوة مجاني':'حسم 35% على فاتورة القهوة';
+ $('result').innerHTML='<h1>مبروك! ربحت</h1><b>'+name+'</b><div class="code">'+r.code+'</div>رقمك: '+r.phone+'<br>صالح حتى: '+r.expires+'<br>صوّر هذه الشاشة، وتعال لاستلام جائزتك من ستار سي كافيه:<br><b>الكورنيش الشمالي، جرمانا، دمشق</b><br><span dir="ltr">F9Q3+52R</span><br>من 12:30 ظهراً حتى 12:30 ليلاً';
  $('form').hidden=true;$('result').hidden=$('group').hidden=false;
 }
+const count=async()=>{
+ try{const r=await(await fetch('/api/sync',{method:'POST',body:JSON.stringify({action:'win_spin',peek:true})})).json();
+  if(r.ok&&typeof r.left==='number'){$('left').textContent='الفرص المتبقية: '+r.left+' من 300';$('left').hidden=false}}catch(e){}
+};
+count();setInterval(()=>{if(!$('go').disabled)count()},30000);
 const old=load();if(old)show(old);
 $('go').onclick=async()=>{
  $('go').disabled=true;$('msg').textContent='';
  let r;try{r=await(await fetch('/api/sync',{method:'POST',body:JSON.stringify({action:'win_spin',phone:$('phone').value})})).json()}catch(e){r={}}
  if(!r.ok){$('msg').textContent={phone:'اكتب رقم موبايل صحيحاً يبدأ بـ 09',played:'هذا الرقم شارك من قبل',ended:'انتهت اللعبة، شكراً لكم',busy:'محاولات كثيرة من هذه الشبكة، جرّب غداً'}[r.error]||'تعذر الاتصال، حاول مرة أخرى';$('go').disabled=false;return}
- try{localStorage.setItem('wingame1',JSON.stringify(r))}catch(e){}
- $('wheel').style.transform='rotate('+(2160-(r.slot*36+18))+'deg)';
- setTimeout(()=>show(r),5200);
+ try{localStorage.setItem('wingame1-v2',JSON.stringify(r))}catch(e){}
+ $('wheel').style.transform='rotate('+(2160-(r.slot*45+22.5))+'deg)';
+ setTimeout(()=>{show(r);count()},5200);
 };
 </script></body></html>
