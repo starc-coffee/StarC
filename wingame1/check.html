@@ -42,7 +42,7 @@ $('csv').onclick=async()=>{
   const head=['التاريخ','الموبايل','الجائزة','الرمز','صالح حتى','تاريخ التسليم'];
   const rows=r.rows.map(x=>[x.day,'="'+x.phone+'"',x.prize==='C'?'فنجان مجاني':x.prize==='D'?'حسم 35%':x.prize.slice(1)+' ليرة قديمة',x.code,x.expires,x.used_at||'']);
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob(['\ufeff'+[head,...rows].map(v=>v.join(',')).join('\r\n')],{type:'text/csv'}));
+  a.href=URL.createObjectURL(new Blob([Uint16Array.from('\ufeff'+[head,...rows].map(v=>v.join('\t')).join('\r\n'),c=>c.charCodeAt(0))],{type:'text/csv;charset=utf-16le'}));
   a.download='players.csv';a.click();$('out').textContent='عدد اللاعبين: '+rows.length;
  }catch(e){$('out').textContent='تعذر الاتصال'}
 };
