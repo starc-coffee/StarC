@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>StarC — Staff sign-in report</title><link rel="stylesheet" href="/services/services.css">
+<style>section{margin-bottom:24px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid #8885;text-align:start;white-space:nowrap}input,button.b{font:inherit;padding:8px;margin:3px;max-width:100%}</style></head><body>
+<header><div><h1>Staff sign-in · الدوام</h1><small>StarC Cafe</small></div><div class="hbtns"><a class="hbtn" href="/management/">Manager menu</a><button class="hbtn" onclick="gateLock()">Lock · قفل</button></div></header>
+<main style="display:block">
+<section><h2>Hours</h2><input type="month" id="month"><div id="totals"></div><div class="scroll"><table id="log"></table></div></section>
+<section><h2>Employees</h2><input id="name" placeholder="Name"><input id="pin" inputmode="numeric" placeholder="PIN (4-8 digits)"><button class="b" id="add">Save</button><div class="scroll"><table id="people"></table></div></section>
+<section><h2>Cafe location</h2><button class="b" id="here">Use my location (stand inside the cafe)</button><br><input id="lat" placeholder="Latitude"><input id="lng" placeholder="Longitude"><input id="radius" type="number" placeholder="Allowed metres"><button class="b" id="save">Save location</button></section>
+</main>
+<script src="/starc-config.js"></script><script src="/starc-auth.js"></script><script src="/services/gate.js"></script>
+<script>
+const $ = id => document.getElementById(id), TZ = 'Asia/Damascus';
+const time = t => t ? new Date(t).toLocaleTimeString('en-GB', { timeZone:TZ, hour:'2-digit', minute:'2-digit' }) : '—';
+const hm = ms => Math.floor(ms / 3600000) + ' h ' + Math.floor(ms / 60000) % 60 + ' min';
+async function api(data) {
+  const r = await (await fetch('/api/sync', { method:'POST', body: JSON.stringify({ ...data, token: STARC.token() }) })).json();
+  if (!r.ok) { alert(r.error); throw new Error(r.error); }
+  return r;
+}
+function row(table, cells, tag) {
+  const tr = $(table).insertRow();
+  cells.forEach(c => { const td = document.createElement(tag || 'td'); td.append(c); tr.append(td); });
+}
+function btn(text, fn) { const b = document.createElement('button'); b.className = 'b'; b.textContent = text; b.onclick = fn; return b; }
+async function load() {
+  const [y, m] = $('month').value.split('-').map(Number);
+  const r = await api({ action:'att_report', from: Date.UTC(y, m - 1, 1) - 3 * 3600000, to: Date.UTC(y, m, 1) - 3 * 3600000 });
+  $('log').textContent = $('people').textContent = $('totals').textContent = '';
+  row('log', ['Date', 'Name', 'Start', 'End', 'Hours', 'Distance start / end'], 'th');
+  const sum = {};
+  r.log.forEach(l => {
+    const d = l.end_t ? l.end_t - l.start_t : 0; sum[l.name] = (sum[l.name] || 0) + d;
+    row('log', [new Date(l.start_t).toLocaleDateString('en-GB', { timeZone:TZ }), l.name, time(l.start_t), time(l.end_t), d ? hm(d) : '—', l.start_d + ' m / ' + (l.end_d == null ? '—' : l.end_d + ' m')]);
+  });
+  for (const n in sum) { const p = document.createElement('p'); p.textContent = n + ': ' + hm(sum[n]); $('totals').append(p); }
+  r.people.forEach(p => row('people', [p.name, p.linked ? 'Phone linked' : 'No phone yet',
+    btn('New phone', async () => { await api({ action:'att_reset', id:p.id }); load(); }),
+    btn('Remove', async e => { const b = e.target; if (b.textContent === 'Remove') return b.textContent = 'Tap again'; await api({ action:'att_remove', id:p.id }); load(); })]));
+  for (const k of ['lat', 'lng', 'radius']) $(k).value = r.cafe[k];
+}
+$('add').onclick = async () => { await api({ action:'att_add', name:$('name').value, pin:$('pin').value }); $('name').value = $('pin').value = ''; load(); };
+$('here').onclick = () => navigator.geolocation.getCurrentPosition(p => { $('lat').value = p.coords.latitude; $('lng').value = p.coords.longitude; alert('Accuracy about ' + Math.round(p.coords.accuracy) + ' m. Now tap Save location.'); }, () => alert('Allow location and turn GPS on'), { enableHighAccuracy:true, maximumAge:0 });
+$('save').onclick = async () => { if (!$('lat').value || !$('lng').value) return alert('Location is empty'); await api({ action:'att_cafe', lat:Number($('lat').value), lng:Number($('lng').value), radius:Number($('radius').value) }); alert('Saved'); };
+$('month').value = new Date().toLocaleDateString('en-CA', { timeZone:TZ }).slice(0, 7);
+$('month').onchange = load;
+StarcGate('manager', load);
+</script></body></html>

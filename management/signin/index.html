@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>StarC — Sign in | تسجيل الدوام</title>
+<style>body{background:#0a0604;color:#fdfaf7;font-family:system-ui,sans-serif;max-width:380px;margin:auto;padding:24px 16px;text-align:center}h1{color:#cba135}input,button{box-sizing:border-box;width:100%;font:inherit;font-size:18px;padding:14px;margin-top:12px;border-radius:10px;border:1px solid #cba135;background:#18100c;color:inherit}button{background:#cba135;color:#000;font-weight:700}button.end{background:transparent;color:#cba135}button:disabled{opacity:.5}#msg{margin-top:20px;font-size:18px;white-space:pre-line}small{color:#b8a295;display:block;margin-top:20px}</style></head><body>
+<h1>★ StarC</h1><p>Sign in · تسجيل الدوام</p>
+<input id="name" placeholder="Name · الاسم" autocomplete="username">
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN · الرمز">
+<button data-a="att_start">Start work · بدء الدوام</button>
+<button data-a="att_end" class="end">End work · إنهاء الدوام</button>
+<div id="msg" role="status"></div>
+<small>Your time and distance from the cafe are recorded when you tap a button.<br>يتم تسجيل الوقت والمسافة عن المقهى عند الضغط على الزر.</small>
+<script>
+const $ = id => document.getElementById(id), say = t => $('msg').textContent = t;
+const ERR = { wrong:'Wrong name or PIN\nالاسم أو الرمز غير صحيح', locked:'Too many tries. Wait 15 minutes\nانتظر ١٥ دقيقة', device:'This is not your registered phone. Ask the manager\nهذا ليس هاتفك المسجل', nocafe:'The manager has not set the cafe location\nلم يتم تحديد موقع المقهى', weak:'Location is not accurate enough. Try again near a window\nالموقع غير دقيق، حاول مرة أخرى', far:'You are not at the cafe\nأنت لست في المقهى', already:'You already started\nلقد بدأت الدوام مسبقاً', nostart:'No start was recorded\nلم يتم تسجيل بداية الدوام' };
+function device() {
+  let d = localStorage.getItem('starc_device');
+  if (!d) { d = crypto.randomUUID(); localStorage.setItem('starc_device', d); }
+  return d;
+}
+const busy = on => document.querySelectorAll('button').forEach(b => b.disabled = on);
+try { $('name').value = localStorage.getItem('starc_name') || ''; } catch (e) {}
+document.querySelectorAll('button').forEach(b => b.onclick = () => {
+  const name = $('name').value.trim(), pin = $('pin').value;
+  if (!name || !pin) return say('Enter name and PIN · أدخل الاسم والرمز');
+  if (!navigator.geolocation) return say('This browser cannot read location');
+  busy(true); say('Checking location… · جارٍ التحقق من الموقع');
+  navigator.geolocation.getCurrentPosition(async pos => {
+    try {
+      const c = pos.coords, r = await (await fetch('/api/sync', { method:'POST', body: JSON.stringify({ action: b.dataset.a, name, pin, device: device(), lat: c.latitude, lng: c.longitude, acc: c.accuracy }) })).json();
+      if (r.ok) { localStorage.setItem('starc_name', name); $('pin').value = ''; say('✅ ' + (b.dataset.a === 'att_start' ? 'Started · بدأ الدوام ' : 'Finished · انتهى الدوام ') + new Date(r.t).toLocaleTimeString('en-GB', { timeZone:'Asia/Damascus', hour:'2-digit', minute:'2-digit' })); }
+      else say(ERR[r.error] || r.error);
+    } catch (e) { say('No connection. Try again · لا يوجد اتصال'); }
+    busy(false);
+  }, () => { busy(false); say('Allow location for this page and turn GPS on\nاسمح بالوصول إلى الموقع وشغّل GPS'); }, { enableHighAccuracy:true, timeout:20000, maximumAge:0 });
+});
+</script></body></html>
