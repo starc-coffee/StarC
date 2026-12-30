@@ -1,1 +1,4 @@
-/ /ar/ 301
+/managementAccount/*  /management/:splat  301
+/Accounting/*         /management/:splat  301
+/managementAccount    /management/  301
+/Accounting           /management/  301
