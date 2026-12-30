@@ -10,6 +10,7 @@
  */
 import { calendar } from './calendar.js';
 import { winSpin, winStaff } from './win.js';
+import { attendance } from './signin.js';
 
 const TOKEN_HOURS = 12;
 const COUPON_TZ = 'UTC';   // <- your cafe time zone, e.g. 'Asia/Beirut'. A coupon is valid through the end of its last day in this zone.
@@ -417,6 +418,7 @@ export default {
         return json(r ? { ok: true, coupon: { code: r.code, title: r.title || '', amount: r.amount || 0, percent: r.percent, validUntil: r.valid_until, status: couponView(r).status } } : { ok: false, error: 'not found' });
       }
       if (action === 'win_spin') return json(await winSpin(env, request, req));   // win wheel: public
+      if (action.startsWith('att_')) return json(await attendance(env, req, action, await verify(env, await getSecret(env.DB, meta), req.token), meta));   // staff sign-in (src/signin.js)
       const role = await verify(env, await getSecret(env.DB, meta), req.token);
       if (!role) return json({ ok: false, error: 'auth' });
       if (action.startsWith('acct_')) {                       // accounting data: manager only, enforced here on the server
